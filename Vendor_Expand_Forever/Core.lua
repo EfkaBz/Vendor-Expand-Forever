@@ -3,7 +3,7 @@
 -- En mode elargi : recherche, filtres rapides et tri. Partout : molette pour changer de
 -- page et Maj+clic pour acheter en lot.
 
-local ADDON = ...
+local ADDON, ns = ...
 
 local NORMAL_COLS, NORMAL_ROWS = 2, 5
 local BUYBACK_COUNT = BUYBACK_ITEMS_PER_PAGE or 12
@@ -49,7 +49,32 @@ local L = {
     max       = "Max",
     buying    = isFR and "Achat... %d / %d" or "Buying... %d / %d",
     wheelTip  = isFR and "Maj+clic sur un objet : acheter en lot" or "Shift-click an item: buy in bulk",
+    -- alerte de version
+    newVersion = isFR and "une nouvelle version est disponible sur CurseForge (v%s, vous avez la v%s)."
+        or "a new version is available on CurseForge (v%s, you have v%s).",
+    versionState = isFR and "version %s - alerte de nouvelle version : %s" or "version %s - new version alert: %s",
+    on        = isFR and "|cff00ff00activée|r" or "|cff00ff00on|r",
+    off       = isFR and "|cffff5555désactivée|r" or "|cffff5555off|r",
+    -- aide
+    helpTitle = isFR and "commandes :" or "commands:",
+    helpToggle = isFR and "/vef : élargir la fenêtre du marchand ou revenir à la taille normale"
+        or "/vef: expand the merchant window or go back to normal size",
+    helpSize  = isFR and "/vef 10||20||30||40||50 : nombre d'objets par page" or "/vef 10||20||30||40||50: items per page",
+    helpVersion = isFR and "/vef version [on||off] : version de l'addon et alerte de nouvelle version"
+        or "/vef version [on||off]: addon version and new version alert",
+    helpOptions = isFR and "/vef options : page de l'addon dans les options du jeu"
+        or "/vef options: addon page in the game options",
+    helpHelp  = isFR and "/vef help : cette aide" or "/vef help: this help",
+    -- menu des addons / options du jeu
+    clickOptions = isFR and "Clic : options" or "Click: options",
+    optHint   = isFR and "Les réglages sont dans la fenêtre du marchand : la flèche et la liste en haut à droite pour l'élargir, puis la recherche, les filtres et le tri. Maj+clic sur un objet pour l'acheter en lot. Commande : /vef (/vef help pour l'aide)."
+        or "Settings are in the merchant window: the arrow and the list at the top right expand it, then search, filters and sorting. Shift-click an item to buy it in bulk. Command: /vef (/vef help for help).",
+    optOpen   = isFR and "Ouvrir la fenêtre du marchand" or "Open merchant window",
+    optNoMerchant = isFR and "parlez à un marchand pour ouvrir sa fenêtre." or "talk to a merchant to open its window.",
 }
+ns.L, ns.isFR = L, isFR
+ns.PREFIX = "|cff33ff99Vendor Expand|r: "
+ns.ICON = "Interface\\AddOns\\Vendor_Expand_Forever\\media\\VEF_icon.png"
 
 -- API selon le client
 local GetItemInfo = GetItemInfo or (C_Item and C_Item.GetItemInfo)
@@ -1146,6 +1171,8 @@ events:SetScript("OnEvent", function(self, event, name)
     db.perPage = db.perPage or 10
     db.filters = db.filters or {}
     db.sort = db.sort or "default"
+    ns.db = db
+    ns.InitVersion()
 
     origWidth, origHeight = MerchantFrame:GetWidth(), MerchantFrame:GetHeight()
     SavePoints()
@@ -1220,6 +1247,16 @@ SlashCmdList.VENDOREXPANDFOREVER = function(msg)
                 s = s .. (" | %s>%s:%s %.1f,%.1f"):format(point, nameOf(rel), tostring(relPoint), x or 0, y or 0)
             end
             print(s)
+        end
+        return
+    end
+    local cmd, arg = (msg or ""):lower():match("^%s*(%S*)%s*(%S*)")
+    if cmd == "version" then ns.VersionCommand(arg) return end
+    if cmd == "options" or cmd == "config" then ns.OpenSettings() return end
+    if cmd == "help" or cmd == "?" then
+        print(ns.PREFIX .. L.helpTitle)
+        for _, k in ipairs({ "helpToggle", "helpSize", "helpVersion", "helpOptions", "helpHelp" }) do
+            print("  " .. L[k])
         end
         return
     end

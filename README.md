@@ -35,6 +35,9 @@ Copy the `Vendor_Expand_Forever` folder into `Interface\AddOns`, then restart th
 |---|---|
 | `/vef` | Switch between the normal and the large window |
 | `/vef 10` … `/vef 50` | Show 10, 20, 30, 40 or 50 items per page |
+| `/vef version [on\|off]` | Show the version and turn the new version alert on or off |
+| `/vef options` | Open the addon page in the game options |
+| `/vef help` | List the commands |
 
 ### Copyright
 
@@ -64,6 +67,9 @@ Copiez le dossier `Vendor_Expand_Forever` dans `Interface\AddOns`, puis relancez
 |---|---|
 | `/vef` | Passer de la fenêtre normale à la grande fenêtre |
 | `/vef 10` … `/vef 50` | Afficher 10, 20, 30, 40 ou 50 objets par page |
+| `/vef version [on\|off]` | Afficher la version et activer ou couper l'alerte de nouvelle version |
+| `/vef options` | Ouvrir la page de l'addon dans les options du jeu |
+| `/vef help` | Lister les commandes |
 
 ### Droits d'auteur
 

@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Vendor Expand (Forever)
 ## Author: Daeler
-## Version: 1.1.0
+## Version: 1.2.0
 ## SavedVariables: VendorExpandForeverDB
 ## IconTexture: Interface\AddOns\Vendor_Expand_Forever\media\VEF_icon.png
 ## Category: Daeler Addons
@@ -10,3 +10,5 @@
 ## Notes-frFR: Elargit la fenetre du marchand jusqu'a 50 objets par page, avec recherche, filtres, tri, pages a la molette et achat en lot (Maj+clic).
 
 Core.lua
+Version.lua
+Options.lua
