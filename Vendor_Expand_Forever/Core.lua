@@ -48,7 +48,48 @@ local L = {
     cancel    = isFR and "Annuler" or "Cancel",
     max       = "Max",
     buying    = isFR and "Achat... %d / %d" or "Buying... %d / %d",
-    wheelTip  = isFR and "Maj+clic sur un objet : acheter en lot" or "Shift-click an item: buy in bulk",
+    wheelTip  = isFR and "Maj+clic sur un objet : acheter en lot\nAlt+clic sur un objet : favori" or "Shift-click an item: buy in bulk\nAlt-click an item: favorite",
+    -- filtres / tris supplementaires
+    fEquip    = isFR and "Équipement seulement" or "Equipment only",
+    fRecipe   = isFR and "Recettes seulement" or "Recipes only",
+    fCurrency = isFR and "Payé en monnaie spéciale" or "Paid with a special currency",
+    sType     = isFR and "Type" or "Type",
+    sLevel    = isFR and "Niveau d'objet" or "Item level",
+    -- favoris / ameliorations
+    favTip    = isFR and "Alt+clic : ajouter aux favoris / retirer" or "Alt-click: add to / remove from favorites",
+    favOn     = isFR and "Favori" or "Favorite",
+    upgradeLine = isFR and "Amélioration : niveau %d (équipé : %d)" or "Upgrade: item level %d (equipped: %d)",
+    upgradeEmpty = isFR and "Amélioration : emplacement vide" or "Upgrade: empty slot",
+    -- reglages
+    settings  = isFR and "Réglages" or "Settings",
+    oRepair   = isFR and "Réparer automatiquement" or "Repair automatically",
+    oGuild    = isFR and "Payer avec la banque de guilde si possible" or "Use guild bank funds when possible",
+    oJunk     = isFR and "Vendre les objets gris" or "Sell grey items",
+    oRestock  = isFR and "Réapprovisionnement auto" or "Auto restock",
+    oUpgrade  = isFR and "Flèche verte sur les améliorations" or "Green arrow on upgrades",
+    oKeep     = isFR and "Garder la recherche d'un marchand à l'autre" or "Keep the search between merchants",
+    oConfirm  = isFR and "Confirmer un achat en lot dès" or "Confirm bulk purchases from",
+    oGold     = isFR and "or (0 = jamais)" or "gold (0 = never)",
+    oShiftTip = isFR and "Maintenir Maj en ouvrant le marchand : aucune action automatique."
+        or "Hold Shift when opening the merchant: no automatic action.",
+    -- automatisation
+    repaired  = isFR and "réparation : %s." or "repaired for %s.",
+    repairedGuild = isFR and "réparation payée par la guilde : %s." or "repaired with guild funds: %s.",
+    repairNoMoney = isFR and "pas assez d'argent pour réparer (%s)." or "not enough money to repair (%s).",
+    sold      = isFR and "%d objet(s) gris vendu(s) pour %s." or "sold %d grey item(s) for %s.",
+    restocked = isFR and "réapprovisionnement : %s." or "restocked: %s.",
+    restockSet = isFR and "Garder en stock" or "Keep in stock",
+    restockDel = isFR and "Ne plus garder" or "Stop restocking",
+    restockInfo = isFR and "Stock voulu : %d" or "Target stock: %d",
+    restockTip = isFR and "À chaque visite chez un marchand qui le vend, l'objet est racheté jusqu'à la quantité saisie (dans les sacs)."
+        or "At each merchant selling it, the item is bought back up to the quantity entered (in your bags).",
+    restockList = isFR and "objets en réapprovisionnement :" or "restocked items:",
+    restockNone = isFR and "aucun objet en réapprovisionnement (Maj+clic sur un objet > Garder en stock)."
+        or "no restocked item (Shift-click an item > Keep in stock).",
+    restockCleared = isFR and "liste de réapprovisionnement vidée." or "restock list cleared.",
+    -- confort
+    buybackAll = isFR and "Tout racheter" or "Buy back all",
+    confirmBuy = isFR and "Acheter %d x %s pour %s ?" or "Buy %d x %s for %s?",
     -- alerte de version
     newVersion = isFR and "une nouvelle version est disponible sur CurseForge (v%s, vous avez la v%s)."
         or "a new version is available on CurseForge (v%s, you have v%s).",
@@ -62,13 +103,15 @@ local L = {
     helpSize  = isFR and "/vef 10||20||30||40||50 : nombre d'objets par page" or "/vef 10||20||30||40||50: items per page",
     helpVersion = isFR and "/vef version [on||off] : version de l'addon et alerte de nouvelle version"
         or "/vef version [on||off]: addon version and new version alert",
+    helpRestock = isFR and "/vef restock [clear] : objets en réapprovisionnement (ou vider la liste)"
+        or "/vef restock [clear]: restocked items (or clear the list)",
     helpOptions = isFR and "/vef options : page de l'addon dans les options du jeu"
         or "/vef options: addon page in the game options",
     helpHelp  = isFR and "/vef help : cette aide" or "/vef help: this help",
     -- menu des addons / options du jeu
     clickOptions = isFR and "Clic : options" or "Click: options",
-    optHint   = isFR and "Les réglages sont dans la fenêtre du marchand : la flèche et la liste en haut à droite pour l'élargir, puis la recherche, les filtres et le tri. Maj+clic sur un objet pour l'acheter en lot. Commande : /vef (/vef help pour l'aide)."
-        or "Settings are in the merchant window: the arrow and the list at the top right expand it, then search, filters and sorting. Shift-click an item to buy it in bulk. Command: /vef (/vef help for help).",
+    optHint   = isFR and "Les réglages sont dans la fenêtre du marchand : la flèche et la liste en haut à droite pour l'élargir, l'engrenage pour la réparation, la vente des gris, le réapprovisionnement et les autres réglages, puis la recherche, les filtres et le tri. Maj+clic sur un objet pour l'acheter en lot, Alt+clic pour l'ajouter aux favoris. Commande : /vef (/vef help pour l'aide)."
+        or "Settings are in the merchant window: the arrow and the list at the top right expand it, the gear holds repair, grey selling, restocking and other settings, then search, filters and sorting. Shift-click an item to buy it in bulk, Alt-click to add it to favorites. Command: /vef (/vef help for help).",
     optOpen   = isFR and "Ouvrir la fenêtre du marchand" or "Open merchant window",
     optNoMerchant = isFR and "parlez à un marchand pour ouvrir sa fenêtre." or "talk to a merchant to open its window.",
 }
@@ -79,6 +122,10 @@ ns.ICON = "Interface\\AddOns\\Vendor_Expand_Forever\\media\\VEF_icon.png"
 -- API selon le client
 local GetItemInfo = GetItemInfo or (C_Item and C_Item.GetItemInfo)
 local GetItemCount = GetItemCount or (C_Item and C_Item.GetItemCount)
+local GetItemInfoInstant = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+local GetDetailedItemLevelInfo = (C_Item and C_Item.GetDetailedItemLevelInfo) or GetDetailedItemLevelInfo
+local RECIPE_CLASS = (Enum and Enum.ItemClass and Enum.ItemClass.Recipe) or 9
+local ARMOR_CLASS = (Enum and Enum.ItemClass and Enum.ItemClass.Armor) or 4
 
 -- somme avec les icones or / argent / cuivre, quelle que soit l'API du client
 local function MoneyText(copper)
@@ -101,6 +148,7 @@ local origPoints = {}       -- ancrages d'origine des MerchantItem1..12
 local hgap, vgap            -- espacements mesures sur la mise en page Blizzard
 local page, lastNumPages = 1, 1
 local toggleButton, dropButton, nav, backdrop, toolbar, searchBox, filterButton, sortButton, emptyText
+local settingsButton, buybackAllButton
 local hiddenArt = {}
 local OpenBulk               -- defini plus bas
 
@@ -149,6 +197,62 @@ local function Quality(index)
     if not id then return 0 end
     if C_Item and C_Item.GetItemQualityByID then return C_Item.GetItemQualityByID(id) or 0 end
     return select(3, GetItemInfo(id)) or 0
+end
+
+-- type d'objet sans attendre le cache : type, sous-type, emplacement, classe, sous-classe
+local function ItemKind(id)
+    if not id or not GetItemInfoInstant then return end
+    local _, itemType, subType, equipLoc, _, classID, subClassID = GetItemInfoInstant(id)
+    return itemType, subType, equipLoc, classID, subClassID
+end
+
+local function LinkLevel(link)
+    if not link then return nil end
+    local lvl = GetDetailedItemLevelInfo and GetDetailedItemLevelInfo(link)
+    if not lvl then lvl = select(4, GetItemInfo(link)) end
+    return lvl
+end
+
+-- ----------------------------------------------------------------------------
+-- Ameliorations : niveau d'objet compare a celui de l'emplacement equipe
+-- ----------------------------------------------------------------------------
+local RANGED_SLOT = (WOW_PROJECT_ID and WOW_PROJECT_MAINLINE and WOW_PROJECT_ID == WOW_PROJECT_MAINLINE) and 16 or 18
+local SLOTS = {
+    INVTYPE_HEAD = { 1 }, INVTYPE_NECK = { 2 }, INVTYPE_SHOULDER = { 3 }, INVTYPE_CHEST = { 5 }, INVTYPE_ROBE = { 5 },
+    INVTYPE_WAIST = { 6 }, INVTYPE_LEGS = { 7 }, INVTYPE_FEET = { 8 }, INVTYPE_WRIST = { 9 }, INVTYPE_HAND = { 10 },
+    INVTYPE_FINGER = { 11, 12 }, INVTYPE_TRINKET = { 13, 14 }, INVTYPE_CLOAK = { 15 },
+    INVTYPE_WEAPON = { 16, 17 }, INVTYPE_2HWEAPON = { 16 }, INVTYPE_WEAPONMAINHAND = { 16 },
+    INVTYPE_WEAPONOFFHAND = { 17 }, INVTYPE_SHIELD = { 17 }, INVTYPE_HOLDABLE = { 17 },
+    INVTYPE_RANGED = { RANGED_SLOT }, INVTYPE_RANGEDRIGHT = { RANGED_SLOT }, INVTYPE_THROWN = { 18 }, INVTYPE_RELIC = { 18 },
+}
+local EQUIPPABLE = setmetatable({ INVTYPE_BODY = true, INVTYPE_TABARD = true }, { __index = SLOTS })
+local ARMOR_SLOTS = { [1] = true, [3] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true }
+
+-- renvoie le niveau de l'objet et celui de l'objet equipe le plus faible (0 = emplacement vide)
+local function UpgradeInfo(index, info)
+    if info and (info.isUsable == false or info.isPurchasable == false) then return end
+    local id = ItemID(index)
+    local _, _, equipLoc, classID, subClassID = ItemKind(id)
+    local slots = equipLoc and SLOTS[equipLoc]
+    if not slots then return end
+    local lvl = LinkLevel(GetMerchantItemLink(index))
+    if not lvl or lvl <= 1 then return end
+    if equipLoc == "INVTYPE_WEAPON" and not (CanDualWield and CanDualWield()) then slots = { 16 } end
+    local worst
+    for _, s in ipairs(slots) do
+        local eq = GetInventoryItemLink("player", s)
+        local l = 0
+        if eq then
+            -- armure : meme type que l'objet porte (pas de tissu pour un porteur de plaques)
+            if classID == ARMOR_CLASS and ARMOR_SLOTS[s] then
+                local _, _, _, c2, sc2 = ItemKind(eq)
+                if c2 == ARMOR_CLASS and sc2 ~= subClassID then return end
+            end
+            l = LinkLevel(eq) or 0
+        end
+        if not worst or l < worst then worst = l end
+    end
+    if worst and lvl > worst then return lvl, worst end
 end
 
 -- "Deja connu" (recettes, montures, mascottes...) : lu dans l'infobulle, garde en cache
@@ -213,6 +317,8 @@ local function MaxBuy(index, info)
     return math.max(0, best), reason
 end
 
+ns.MoneyText, ns.ItemInfo, ns.ItemID, ns.MaxBuy = MoneyText, ItemInfo, ItemID, MaxBuy
+
 -- ----------------------------------------------------------------------------
 -- Vue : recherche + filtres + tri appliques a la liste du marchand
 -- ----------------------------------------------------------------------------
@@ -250,30 +356,112 @@ local SORTS = {
         if (a.name or "") ~= (b.name or "") then return (a.name or "") < (b.name or "") end
         return a.index < b.index
     end,
+    type = function(a, b)
+        if a.classID ~= b.classID then return a.classID < b.classID end
+        if a.subClassID ~= b.subClassID then return a.subClassID < b.subClassID end
+        if (a.name or "") ~= (b.name or "") then return (a.name or "") < (b.name or "") end
+        return a.index < b.index
+    end,
+    level = function(a, b)
+        if a.level ~= b.level then return a.level > b.level end
+        if (a.name or "") ~= (b.name or "") then return (a.name or "") < (b.name or "") end
+        return a.index < b.index
+    end,
 }
+local function ByIndex(a, b) return a.index < b.index end
+
+local function Contains(s, q) return s ~= nil and s:lower():find(q, 1, true) ~= nil end
 
 local function BuildView()
     wipe(view)
     local num = GetMerchantNumItems()
     local q = SearchText()
     local f = db.filters
+    local haveFav = false
     for index = 1, num do
         local info = ItemInfo(index)
         if info then
+            local id = ItemID(index)
+            local itemType, subType, equipLoc, classID, subClassID = ItemKind(id)
             local ok = true
-            if q ~= "" then ok = info.name ~= nil and info.name:lower():find(q, 1, true) ~= nil end
+            -- recherche sur le nom, le type ou le sous-type (ex. "tissu", "potion")
+            if q ~= "" then ok = Contains(info.name, q) or Contains(itemType, q) or Contains(subType, q) end
             if ok and f.usable then ok = info.isUsable ~= false and info.isPurchasable ~= false end
             if ok and f.afford then ok = MaxBuy(index, info) >= info.stackCount end
             if ok and f.known then ok = not IsKnown(index) end
+            if ok and f.equip then ok = equipLoc ~= nil and EQUIPPABLE[equipLoc] ~= nil end
+            if ok and f.recipe then ok = classID == RECIPE_CLASS end
+            if ok and f.currency then ok = info.extendedCost and true or false end
             if ok then
+                info.fav = (id and db.favorites[id]) and true or false
+                if info.fav then haveFav = true end
                 if db.sort == "quality" then info.quality = Quality(index) end
+                if db.sort == "type" then info.classID, info.subClassID = classID or 99, subClassID or 99 end
+                if db.sort == "level" then info.level = LinkLevel(GetMerchantItemLink(index)) or 0 end
                 view[#view + 1] = info
             end
         end
     end
+    -- favoris toujours en tete, puis le tri choisi
     local cmp = SORTS[db.sort]
-    if cmp and #view > 1 then table.sort(view, cmp) end
+    if (cmp or haveFav) and #view > 1 then
+        cmp = cmp or ByIndex
+        table.sort(view, function(a, b)
+            if a.fav ~= b.fav then return a.fav end
+            return cmp(a, b)
+        end)
+    end
     return num
+end
+
+-- ----------------------------------------------------------------------------
+-- Marques sur les cases : etoile des favoris, fleche verte des ameliorations
+-- ----------------------------------------------------------------------------
+local function Marks(btn)
+    if btn.vefStar then return btn.vefStar, btn.vefUp end
+    local star = btn:CreateTexture(nil, "OVERLAY", nil, 7)
+    star:SetSize(16, 16)
+    star:SetPoint("TOPRIGHT", 4, 4)
+    star:SetTexture("Interface\\Common\\ReputationStar")
+    star:SetTexCoord(0, 0.5, 0, 0.5)
+    star:Hide()
+    local up = btn:CreateTexture(nil, "OVERLAY", nil, 7)
+    up:SetSize(16, 16)
+    up:SetPoint("TOPLEFT", -2, 2)
+    if not (C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo("bags-greenarrow") and up:SetAtlas("bags-greenarrow") ~= false) then
+        up:SetTexture("Interface\\PetBattles\\BattleBar-AbilityBadge-Strong")
+        up:SetSize(20, 20)
+    end
+    up:Hide()
+    btn.vefStar, btn.vefUp = star, up
+    return star, up
+end
+
+local function HideMarks(from, to)
+    for i = from, to do
+        local btn = _G["MerchantItem" .. i .. "ItemButton"]
+        if btn and btn.vefStar then btn.vefStar:Hide(); btn.vefUp:Hide() end
+    end
+end
+
+local function Decorate(count)
+    for i = 1, count do
+        local f = _G["MerchantItem" .. i]
+        local btn = _G["MerchantItem" .. i .. "ItemButton"]
+        if btn then
+            local star, up = Marks(btn)
+            local index = btn:GetID()
+            if f and f:IsShown() and btn:IsShown() and btn.hasItem and index and index > 0 then
+                local id = ItemID(index)
+                star:SetShown(id and db.favorites[id] and true or false)
+                up:SetShown(db.upgrades and UpgradeInfo(index, ItemInfo(index)) ~= nil)
+            else
+                star:Hide()
+                up:Hide()
+            end
+        end
+    end
+    HideMarks(count + 1, MAX_ITEMS)
 end
 
 -- ----------------------------------------------------------------------------
@@ -291,7 +479,32 @@ local function HookBuyButton(btn)
             OpenBulk(self:GetID())
             return
         end
+        -- Alt + clic gauche : ajouter / retirer des favoris
+        if button == "LeftButton" and IsAltKeyDown() and not IsShiftKeyDown() and not IsControlKeyDown()
+            and OnMerchantTab() and self.hasItem then
+            local id = ItemID(self:GetID())
+            if id then
+                db.favorites[id] = (not db.favorites[id]) or nil
+                MerchantFrame_Update()
+            end
+            return
+        end
         if orig then return orig(self, button, ...) end
+    end)
+    -- infobulle : amelioration et aide des favoris
+    btn:HookScript("OnEnter", function(self)
+        if not OnMerchantTab() or not self.hasItem or not GameTooltip:IsOwned(self) then return end
+        local index = self:GetID()
+        local id = ItemID(index)
+        if db.upgrades then
+            local lvl, worst = UpgradeInfo(index, ItemInfo(index))
+            if lvl then
+                GameTooltip:AddLine(worst > 0 and L.upgradeLine:format(lvl, worst) or L.upgradeEmpty, 0.1, 1, 0.1)
+            end
+        end
+        if id and db.favorites[id] then GameTooltip:AddLine(L.favOn, 1, 0.82, 0) end
+        GameTooltip:AddLine(L.favTip, 0.6, 0.6, 0.6)
+        GameTooltip:Show()
     end)
 end
 
@@ -443,6 +656,7 @@ end
 
 local function IsOurs(c)
     return c == toggleButton or c == dropButton or c == nav or c == backdrop or c == toolbar
+        or c == settingsButton or c == buybackAllButton
         or c == ghostL or c == ghostR or realOf[c] or c == MerchantFrame.NineSlice or IsMerchantItem(c)
 end
 
@@ -579,9 +793,11 @@ local function ShowToolbar(shown)
 end
 
 local function OnMerchantUpdate()
+    buybackAllButton:Hide()
     if not IsExpanded() then
         ShowToolbar(false)
         emptyText:Hide()
+        Decorate(MERCHANT_ITEMS_PER_PAGE or 10)
         return
     end
     local cols = Layout()[1]
@@ -606,11 +822,15 @@ local function OnMerchantUpdate()
 
     searchBox.count:SetText(ViewActive() and (#view .. " / " .. num) or "")
     emptyText:SetShown(#view == 0 and num > 0)
+    Decorate(perPage)
 end
 
 local function OnBuybackUpdate()
     ShowToolbar(false)
     emptyText:Hide()
+    HideMarks(1, MAX_ITEMS)
+    buybackAllButton:Show()
+    buybackAllButton:SetEnabled(not buybackAllButton.running and (GetNumBuybackItems() or 0) > 0)
     if not IsExpanded() then return end
     ApplySize()
     LayoutGrid(BUYBACK_COUNT, Layout()[1])
@@ -803,7 +1023,7 @@ local function CreateToolbar(level)
     toolbar = CreateFrame("Frame", nil, MerchantFrame)
     toolbar:SetFrameLevel(level)
     toolbar:SetSize(420, 22)
-    toolbar:SetPoint("RIGHT", dropButton, "LEFT", -12, 0)
+    toolbar:SetPoint("RIGHT", settingsButton, "LEFT", -8, 0)
     toolbar:Hide()
 
     -- Tri
@@ -814,6 +1034,8 @@ local function CreateToolbar(level)
         { "priceLo", L.sort .. sep .. L.sPriceLo, L.sPriceLo },
         { "priceHi", L.sort .. sep .. L.sPriceHi, L.sPriceHi },
         { "quality", L.sort .. sep .. L.sQuality, L.sQuality },
+        { "type",    L.sort .. sep .. L.sType,    L.sType },
+        { "level",   L.sort .. sep .. L.sLevel,   L.sLevel },
     }
     sortButton = CreateDropdown(toolbar, 124, 124, sorts,
         function() return db.sort end,
@@ -824,7 +1046,8 @@ local function CreateToolbar(level)
     filterButton = CreateFrame("Button", nil, toolbar, "UIPanelButtonTemplate")
     filterButton:SetSize(96, 22)
     filterButton:SetPoint("RIGHT", sortButton, "LEFT", -6, 0)
-    local FILTERS = { { "usable", L.fUsable }, { "afford", L.fAfford }, { "known", L.fKnown } }
+    local FILTERS = { { "usable", L.fUsable }, { "afford", L.fAfford }, { "known", L.fKnown },
+        { "equip", L.fEquip }, { "recipe", L.fRecipe }, { "currency", L.fCurrency } }
     local menu = CreateMenu(filterButton, 210, #FILTERS * 24 + 12)
     local checks = {}
     for i, f in ipairs(FILTERS) do
@@ -849,7 +1072,7 @@ local function CreateToolbar(level)
     UpdateFilterLabel()
 
     -- Recherche
-    searchBox = CreateSearchBox(toolbar, 180)
+    searchBox = CreateSearchBox(toolbar, 160)
     searchBox:SetPoint("RIGHT", filterButton, "LEFT", -10, 0)
     searchBox:HookScript("OnTextChanged", function()
         page = 1
@@ -861,6 +1084,98 @@ local function CreateToolbar(level)
     emptyText:SetPoint("CENTER", MerchantFrame, "CENTER", 0, 20)
     emptyText:SetText(L.noMatch)
     emptyText:Hide()
+end
+
+-- Engrenage : reglages de l'automatisation et du confort (cases a cocher, menu qui reste ouvert)
+local function CreateSettings(level)
+    settingsButton = CreateFrame("Button", nil, MerchantFrame)
+    settingsButton:SetSize(22, 22)
+    settingsButton:SetFrameLevel(level)
+    settingsButton:SetNormalTexture("Interface\\Buttons\\UI-OptionsButton")
+    settingsButton:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
+    settingsButton:SetPoint("RIGHT", dropButton, "LEFT", -6, 0)
+    Tooltip(settingsButton, L.settings, L.oShiftTip)
+
+    local OPTS = {
+        { "autoRepair", L.oRepair }, { "guildRepair", L.oGuild, true }, { "sellJunk", L.oJunk },
+        { "restockOn", L.oRestock }, { "upgrades", L.oUpgrade }, { "keepSearch", L.oKeep },
+    }
+    local menu = CreateMenu(settingsButton, 330, #OPTS * 24 + 44)
+    local checks, labels = {}, {}
+    local function UpdateGuild()
+        local c = checks.guildRepair
+        c:SetEnabled(db.autoRepair)
+        if db.autoRepair then labels.guildRepair:SetTextColor(1, 1, 1) else labels.guildRepair:SetTextColor(0.5, 0.5, 0.5) end
+    end
+    for i, o in ipairs(OPTS) do
+        local c = CreateFrame("CheckButton", nil, menu, "UICheckButtonTemplate")
+        c:SetSize(24, 24)
+        c:SetPoint("TOPLEFT", o[3] and 26 or 6, -6 - (i - 1) * 24)
+        local label = c:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        label:SetPoint("LEFT", c, "RIGHT", 2, 0)
+        label:SetText(o[2])
+        c:SetHitRectInsets(0, -(label:GetStringWidth() + 6), 0, 0)
+        c:SetScript("OnClick", function(self)
+            db[o[1]] = self:GetChecked() and true or false
+            if o[1] == "autoRepair" then UpdateGuild() end
+            if o[1] == "upgrades" and MerchantFrame:IsShown() then MerchantFrame_Update() end
+        end)
+        checks[o[1]], labels[o[1]] = c, label
+    end
+
+    -- seuil de confirmation des achats en lot (en or)
+    local confirm = menu:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    confirm:SetPoint("TOPLEFT", 12, -6 - #OPTS * 24 - 10)
+    confirm:SetText(L.oConfirm)
+    local edit = CreateFrame("EditBox", nil, menu, "InputBoxTemplate")
+    edit:SetSize(52, 18)
+    edit:SetPoint("LEFT", confirm, "RIGHT", 10, 0)
+    edit:SetAutoFocus(false)
+    edit:SetNumeric(true)
+    edit:SetMaxLetters(7)
+    edit:SetJustifyH("CENTER")
+    edit:SetScript("OnTextChanged", function(self, user) if user then db.confirm = tonumber(self:GetText()) or 0 end end)
+    edit:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
+    edit:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    local gold = menu:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    gold:SetPoint("LEFT", edit, "RIGHT", 4, 0)
+    gold:SetText(L.oGold)
+
+    menu.onOpen = function()
+        for key, c in pairs(checks) do c:SetChecked(db[key] and true or false) end
+        UpdateGuild()
+        edit:SetText(tostring(db.confirm or 0))
+    end
+    menu:HookScript("OnHide", function() edit:ClearFocus() end)
+    settingsButton:SetScript("OnClick", function() ShowMenu(menu) end)
+end
+
+-- Onglet Rachat : tout racheter, un objet a la fois
+local function CreateBuybackAll(level)
+    local b = CreateFrame("Button", nil, MerchantFrame, "UIPanelButtonTemplate")
+    buybackAllButton = b
+    b:SetSize(110, 22)
+    b:SetFrameLevel(level)
+    b:SetText(L.buybackAll)
+    b:SetPoint("RIGHT", settingsButton, "LEFT", -8, 0)
+    b:Hide()
+    b:SetScript("OnClick", function(self)
+        if self.running then return end
+        self.running = true
+        self:SetEnabled(false)
+        local function step()
+            local n = GetNumBuybackItems() or 0
+            local price = n > 0 and select(3, GetBuybackItemInfo(n)) or 0
+            if not MerchantFrame:IsShown() or n == 0 or GetMoney() < (price or 0) then
+                self.running = nil
+                if self:IsShown() then self:SetEnabled((GetNumBuybackItems() or 0) > 0) end
+                return
+            end
+            BuybackItem(n)
+            C_Timer.After(0.3, step)
+        end
+        step()
+    end)
 end
 
 local function CreateControls()
@@ -884,6 +1199,8 @@ local function CreateControls()
     dropButton:SetPoint("RIGHT", toggleButton, "LEFT", -4, 0)
     dropButton:SetFrameLevel(level)
 
+    CreateSettings(level)
+    CreateBuybackAll(level)
     CreateToolbar(level)
     MerchantFrame:HookScript("OnHide", function() if openMenu then openMenu:Hide() end end)
 
@@ -950,7 +1267,7 @@ end
 
 local function CreateBulk()
     local f = CreateFrame("Frame", "VendorExpandForeverBulk", UIParent, "BackdropTemplate")
-    f:SetSize(300, 214)
+    f:SetSize(300, 250)
     f:SetFrameStrata("DIALOG")
     f:EnableMouse(true)
     f:SetClampedToScreen(true)
@@ -1027,6 +1344,32 @@ local function CreateBulk()
     local cancel = PanelButton(f, L.cancel, 90, 22, function() f:Hide() end)
     cancel:SetPoint("RIGHT", f.buy, "LEFT", -6, 0)
 
+    -- reapprovisionnement : garder la quantite saisie dans les sacs
+    f.restock = PanelButton(f, L.restockSet, 130, 22, function()
+        local id = ItemID(f.index)
+        if not id then return end
+        if db.restock[id] then
+            db.restock[id] = nil
+        else
+            db.restock[id] = math.max(1, tonumber(f.edit:GetText()) or f.info_.stackCount)
+        end
+        f:UpdateRestock()
+    end)
+    f.restock:SetPoint("BOTTOMLEFT", 20, 48)
+    Tooltip(f.restock, function() return f.restock:GetText() end, L.restockTip)
+    f.restockText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    f.restockText:SetPoint("LEFT", f.restock, "RIGHT", 8, 0)
+
+    function f:UpdateRestock()
+        local id = ItemID(self.index)
+        local ok = id ~= nil and not self.info_.extendedCost
+        self.restock:SetShown(ok)
+        self.restockText:SetShown(ok)
+        local q = id and db.restock[id]
+        self.restock:SetText(q and L.restockDel or L.restockSet)
+        self.restockText:SetText(q and L.restockInfo:format(q) or "")
+    end
+
     function f:SetQty(n)
         local step = self.info_.stackCount
         n = math.floor((n or 0) / step + 0.5) * step
@@ -1081,13 +1424,23 @@ local function CreateBulk()
             self.info:SetTextColor(0.8, 0.8, 0.8)
         end
         self:SetQty(info.stackCount)
+        self:UpdateRestock()
         return true
     end
 
-    function f:Buy()
+    function f:Buy(confirmed)
         if self.buying or not self.buy:IsEnabled() then return end
         local index, info = self.index, self.info_
         local qty = tonumber(self.edit:GetText()) or 0
+        -- confirmation au-dessus du seuil choisi dans les reglages
+        if not confirmed and (db.confirm or 0) > 0 and info.price > 0 then
+            local cost = math.ceil(info.price * qty / info.stackCount)
+            if cost >= db.confirm * 10000 then
+                StaticPopup_Show("VENDOREXPANDFOREVER_CONFIRM", L.confirmBuy:format(qty, info.name or "?", MoneyText(cost)),
+                    nil, function() if self:IsShown() and self.index == index then self:Buy(true) end end)
+                return
+            end
+        end
         local step = info.stackCount
         local per = (GetMerchantItemMaxStack and GetMerchantItemMaxStack(index)) or step
         per = math.max(step, math.floor(per / step) * step)
@@ -1129,6 +1482,17 @@ local function CreateBulk()
     return f
 end
 
+StaticPopupDialogs["VENDOREXPANDFOREVER_CONFIRM"] = {
+    text = "%s",
+    button1 = YES or "Yes",
+    button2 = NO or "No",
+    OnAccept = function(_, data) if data then data() end end,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+    preferredIndex = 3,
+}
+
 OpenBulk = function(index)
     bulk = bulk or CreateBulk()
     if bulk.buying then return end
@@ -1148,7 +1512,11 @@ local events = CreateFrame("Frame")
 events:RegisterEvent("ADDON_LOADED")
 events:SetScript("OnEvent", function(self, event, name)
     if event ~= "ADDON_LOADED" then
-        if event == "MERCHANT_SHOW" then wipe(knownCache)
+        if event == "MERCHANT_SHOW" then
+            wipe(knownCache)
+            if ns.RunAuto then ns.RunAuto() end
+        elseif event == "PLAYER_EQUIPMENT_CHANGED" then
+            if MerchantFrame:IsShown() and OnMerchantTab() then MerchantFrame_Update() end
         elseif event == "MERCHANT_CLOSED" then
             if bulk and bulk:IsShown() then bulk:Hide() end
         else
@@ -1158,7 +1526,8 @@ events:SetScript("OnEvent", function(self, event, name)
     end
     if name ~= ADDON then return end
     self:UnregisterEvent("ADDON_LOADED")
-    for _, ev in ipairs({ "MERCHANT_SHOW", "MERCHANT_CLOSED", "LEARNED_SPELL_IN_TAB", "NEW_RECIPE_LEARNED" }) do
+    for _, ev in ipairs({ "MERCHANT_SHOW", "MERCHANT_CLOSED", "LEARNED_SPELL_IN_TAB", "NEW_RECIPE_LEARNED",
+        "PLAYER_EQUIPMENT_CHANGED" }) do
         pcall(self.RegisterEvent, self, ev)
     end
 
@@ -1171,6 +1540,11 @@ events:SetScript("OnEvent", function(self, event, name)
     db.perPage = db.perPage or 10
     db.filters = db.filters or {}
     db.sort = db.sort or "default"
+    db.favorites = db.favorites or {}
+    db.restock = db.restock or {}
+    local defaults = { autoRepair = true, guildRepair = true, sellJunk = true, restockOn = true,
+        upgrades = true, keepSearch = false, confirm = 100 }
+    for k, v in pairs(defaults) do if db[k] == nil then db[k] = v end end
     ns.db = db
     ns.InitVersion()
 
@@ -1196,7 +1570,7 @@ events:SetScript("OnEvent", function(self, event, name)
     MerchantFrame:HookScript("OnMouseWheel", OnWheel)
 
     MerchantFrame:HookScript("OnHide", function()
-        searchBox:SetText("")
+        if not db.keepSearch then searchBox:SetText("") end
         searchBox:ClearFocus()
     end)
     MerchantFrame:HookScript("OnShow", function()
@@ -1253,9 +1627,24 @@ SlashCmdList.VENDOREXPANDFOREVER = function(msg)
     local cmd, arg = (msg or ""):lower():match("^%s*(%S*)%s*(%S*)")
     if cmd == "version" then ns.VersionCommand(arg) return end
     if cmd == "options" or cmd == "config" then ns.OpenSettings() return end
+    if cmd == "restock" then
+        if arg == "clear" then
+            wipe(db.restock)
+            print(ns.PREFIX .. L.restockCleared)
+        elseif not next(db.restock) then
+            print(ns.PREFIX .. L.restockNone)
+        else
+            print(ns.PREFIX .. L.restockList)
+            for id, q in pairs(db.restock) do
+                local link = select(2, GetItemInfo(id)) or ("item:" .. id)
+                print(("  %d x %s"):format(q, link))
+            end
+        end
+        return
+    end
     if cmd == "help" or cmd == "?" then
         print(ns.PREFIX .. L.helpTitle)
-        for _, k in ipairs({ "helpToggle", "helpSize", "helpVersion", "helpOptions", "helpHelp" }) do
+        for _, k in ipairs({ "helpToggle", "helpSize", "helpRestock", "helpVersion", "helpOptions", "helpHelp" }) do
             print("  " .. L[k])
         end
         return

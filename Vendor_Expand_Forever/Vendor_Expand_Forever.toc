@@ -1,14 +1,15 @@
 ## Interface: 16001
 ## Title: Vendor Expand (Forever)
 ## Author: Daeler
-## Version: 1.2.0
+## Version: 1.3.0
 ## SavedVariables: VendorExpandForeverDB
 ## IconTexture: Interface\AddOns\Vendor_Expand_Forever\media\VEF_icon.png
 ## Category: Daeler Addons
 ## X-Category: Merchant
-## Notes: Expands the merchant window to show up to 50 items per page, with search, filters, sorting, mouse wheel paging and bulk buying (Shift+click).
-## Notes-frFR: Elargit la fenetre du marchand jusqu'a 50 objets par page, avec recherche, filtres, tri, pages a la molette et achat en lot (Maj+clic).
+## Notes: Expands the merchant window to show up to 50 items per page, with search, filters, sorting, favorites, upgrade arrows, bulk buying (Shift+click), auto repair, grey selling and auto restock.
+## Notes-frFR: Elargit la fenetre du marchand jusqu'a 50 objets par page, avec recherche, filtres, tri, favoris, fleches d'amelioration, achat en lot (Maj+clic), reparation auto, vente des gris et reapprovisionnement auto.
 
 Core.lua
+Auto.lua
 Version.lua
 Options.lua
