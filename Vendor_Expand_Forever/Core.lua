@@ -667,32 +667,62 @@ local function InBottomArea(relPoint, y)
     return (y or 0) < -origHeight * 0.05
 end
 
+-- Boutons du bas a gauche : toujours calcules sur la fenetre normale (ghostL), meme
+-- quand Blizzard les ancre au coin bas DROIT de la fenetre (vente des camelotes chez
+-- un marchand qui ne repare pas), sinon ils suivent le bord droit elargi.
+local LEFT_BUTTONS = { "MerchantRepairAllButton", "MerchantRepairItemButton", "MerchantGuildBankRepairButton",
+    "MerchantRepairText", "MerchantBuyBackItem", "MerchantSellAllJunkButton" }
+local isLeftButton = {}
+local relocating
+
 -- on = rebranche sur les fantomes ; off = rend les ancrages d'origine
+local function RelocateFrame(c, on)
+    local todo
+    for p = 1, c:GetNumPoints() do
+        local point, rel, relPoint, x, y = c:GetPoint(p)
+        local target
+        if on then
+            if rel and ghostOf[rel] then
+                target = ghostOf[rel]
+            elseif rel == MerchantFrame then
+                if isLeftButton[c] then
+                    target = ghostL
+                elseif InBottomArea(relPoint, y) then
+                    target = relPoint:find("RIGHT") and ghostR or ghostL
+                end
+            end
+        elseif rel and realOf[rel] then
+            target = realOf[rel]
+        end
+        if target then
+            todo = todo or {}
+            todo[#todo + 1] = { point, target, relPoint, x, y }
+        end
+    end
+    if todo then
+        relocating = true
+        for _, pt in ipairs(todo) do c:SetPoint(unpack(pt)) end
+        relocating = nil
+    end
+end
+
 local function Relocate(on)
     if not ghostL then return end
     for _, c in ipairs({ MerchantFrame:GetChildren() }) do
-        if not IsOurs(c) and c:GetNumPoints() > 0 then
-            local todo
-            for p = 1, c:GetNumPoints() do
-                local point, rel, relPoint, x, y = c:GetPoint(p)
-                local target
-                if on then
-                    if ghostOf[rel] then
-                        target = ghostOf[rel]
-                    elseif rel == MerchantFrame and InBottomArea(relPoint, y) then
-                        target = relPoint:find("RIGHT") and ghostR or ghostL
-                    end
-                elseif rel and realOf[rel] then
-                    target = realOf[rel]
-                end
-                if target then
-                    todo = todo or {}
-                    todo[#todo + 1] = { point, target, relPoint, x, y }
-                end
-            end
-            if todo then
-                for _, pt in ipairs(todo) do c:SetPoint(unpack(pt)) end
-            end
+        if not IsOurs(c) and not isLeftButton[c] then RelocateFrame(c, on) end
+    end
+    for c in pairs(isLeftButton) do RelocateFrame(c, on) end
+end
+
+-- Recale ces boutons des que Blizzard ou un autre addon les replace, par n'importe quel chemin
+local function WatchLeftButtons()
+    for _, name in ipairs(LEFT_BUTTONS) do
+        local f = _G[name]
+        if f then
+            isLeftButton[f] = true
+            hooksecurefunc(f, "SetPoint", function(self)
+                if not relocating and IsExpanded() then RelocateFrame(self, true) end
+            end)
         end
     end
 end
@@ -1553,6 +1583,7 @@ events:SetScript("OnEvent", function(self, event, name)
     for i = 1, BUYBACK_COUNT do GetItem(i) end   -- Maj+clic sur les cases de Blizzard
     CreateControls()
     CreateGhosts()
+    WatchLeftButtons()
 
     hooksecurefunc("MerchantFrame_UpdateMerchantInfo", OnMerchantUpdate)
     hooksecurefunc("MerchantFrame_UpdateBuybackInfo", OnBuybackUpdate)
