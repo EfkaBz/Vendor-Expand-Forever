@@ -573,7 +573,12 @@ local function FillItem(i, info)
     if info.extendedCost and info.price <= 0 then
         moneyFrame:Hide()
         if MerchantFrame_UpdateAltCurrency then MerchantFrame_UpdateAltCurrency(index, i) end
-        if altFrame then altFrame:Show() end
+        if altFrame then
+            -- la case a pu servir a un objet "argent + monnaie" : remettre l'ancrage d'origine
+            altFrame:ClearAllPoints()
+            altFrame:SetPoint("BOTTOMLEFT", _G[name .. "NameFrame"], "BOTTOMLEFT", 0, 31)
+            altFrame:Show()
+        end
     else
         if altFrame then altFrame:Hide() end
         MoneyFrame_Update(moneyFrame:GetName(), info.price)
@@ -675,6 +680,12 @@ local LEFT_BUTTONS = { "MerchantRepairAllButton", "MerchantRepairItemButton", "M
 local isLeftButton = {}
 local relocating
 
+-- Marchand a monnaie speciale (honneur...) : Blizzard decale l'argent du joueur dans le
+-- cadre du bas a GAUCHE, mais en comptant depuis le bord droit (-169) de la fenetre normale.
+local function IsShiftedMoney(c, relPoint, x)
+    return c == MerchantMoneyFrame and relPoint == "BOTTOMRIGHT" and (x or 0) < -100
+end
+
 -- on = rebranche sur les fantomes ; off = rend les ancrages d'origine
 local function RelocateFrame(c, on)
     local todo
@@ -685,7 +696,7 @@ local function RelocateFrame(c, on)
             if rel and ghostOf[rel] then
                 target = ghostOf[rel]
             elseif rel == MerchantFrame then
-                if isLeftButton[c] then
+                if isLeftButton[c] or IsShiftedMoney(c, relPoint, x) then
                     target = ghostL
                 elseif InBottomArea(relPoint, y) then
                     target = relPoint:find("RIGHT") and ghostR or ghostL
@@ -716,15 +727,17 @@ end
 
 -- Recale ces boutons des que Blizzard ou un autre addon les replace, par n'importe quel chemin
 local function WatchLeftButtons()
+    local function onSetPoint(self)
+        if not relocating and IsExpanded() then RelocateFrame(self, true) end
+    end
     for _, name in ipairs(LEFT_BUTTONS) do
         local f = _G[name]
         if f then
             isLeftButton[f] = true
-            hooksecurefunc(f, "SetPoint", function(self)
-                if not relocating and IsExpanded() then RelocateFrame(self, true) end
-            end)
+            hooksecurefunc(f, "SetPoint", onSetPoint)
         end
     end
+    if MerchantMoneyFrame then hooksecurefunc(MerchantMoneyFrame, "SetPoint", onSetPoint) end
 end
 
 -- Mesure les espacements reels entre les cases (mise en page normale, fenetre visible)
