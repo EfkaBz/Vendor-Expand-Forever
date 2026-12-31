@@ -58,6 +58,7 @@ local function BuildPanel(p)
     open:SetPoint("TOPLEFT", hint, "BOTTOMLEFT", 0, -14)
     open:SetText(L.optOpen)
     open:SetScript("OnClick", OpenMerchant)
+    ns.BugButton(p):SetPoint("LEFT", open, "RIGHT", 10, 0)
 end
 
 local function RegisterSettings()

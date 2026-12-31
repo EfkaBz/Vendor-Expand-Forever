@@ -1143,7 +1143,7 @@ local function CreateSettings(level)
         { "autoRepair", L.oRepair }, { "guildRepair", L.oGuild, true }, { "sellJunk", L.oJunk },
         { "restockOn", L.oRestock }, { "upgrades", L.oUpgrade }, { "keepSearch", L.oKeep },
     }
-    local menu = CreateMenu(settingsButton, 330, #OPTS * 24 + 44)
+    local menu = CreateMenu(settingsButton, 330, #OPTS * 24 + 72)
     local checks, labels = {}, {}
     local function UpdateGuild()
         local c = checks.guildRepair
@@ -1183,6 +1183,9 @@ local function CreateSettings(level)
     local gold = menu:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     gold:SetPoint("LEFT", edit, "RIGHT", 4, 0)
     gold:SetText(L.oGold)
+    local bug = ns.BugButton(menu)
+    bug:SetPoint("BOTTOMRIGHT", -10, 8)
+    bug:HookScript("OnClick", function() menu:Hide() end)
 
     menu.onOpen = function()
         for key, c in pairs(checks) do c:SetChecked(db[key] and true or false) end
@@ -1670,6 +1673,7 @@ SlashCmdList.VENDOREXPANDFOREVER = function(msg)
     end
     local cmd, arg = (msg or ""):lower():match("^%s*(%S*)%s*(%S*)")
     if cmd == "version" then ns.VersionCommand(arg) return end
+    if cmd == "bug" then ns.ReportBug() return end
     if cmd == "options" or cmd == "config" then ns.OpenSettings() return end
     if cmd == "restock" then
         if arg == "clear" then
@@ -1691,6 +1695,7 @@ SlashCmdList.VENDOREXPANDFOREVER = function(msg)
         for _, k in ipairs({ "helpToggle", "helpSize", "helpRestock", "helpVersion", "helpOptions", "helpHelp" }) do
             print("  " .. L[k])
         end
+        print("  /vef bug: " .. ns.BugText("report"))
         return
     end
     local n = tonumber(msg)
